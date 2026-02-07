@@ -1,0 +1,10 @@
+DESCRIPTION >
+    NYC Yellow Taxi trips ingested from local parquet files in /data.
+
+SCHEMA >
+    tpep_pickup_datetime Nullable(DateTime) `json:$.tpep_pickup_datetime`,
+    tpep_dropoff_datetime Nullable(DateTime) `json:$.tpep_dropoff_datetime`,
+    trip_distance Nullable(Float32) `json:$.trip_distance`
+
+ENGINE "MergeTree"
+# ENGINE_SORTING_KEY "..."

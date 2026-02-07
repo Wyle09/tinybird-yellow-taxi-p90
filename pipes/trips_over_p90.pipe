@@ -1,0 +1,30 @@
+NODE base_rows
+SQL >
+    SELECT
+        toStartOfMonth(tpep_pickup_datetime) AS month,
+        tpep_pickup_datetime,
+        tpep_dropoff_datetime,
+        trip_distance
+    FROM yellow_trips_raw
+    WHERE tpep_pickup_datetime IS NOT NULL
+      AND trip_distance IS NOT NULL
+
+NODE monthly_p90
+SQL >
+    SELECT
+        month,
+        quantileExact(0.9)(trip_distance) AS p90_trip_distance
+    FROM base_rows
+    GROUP BY month
+
+NODE top_trips
+SQL >
+    SELECT
+        r.month,
+        r.tpep_pickup_datetime,
+        r.tpep_dropoff_datetime,
+        r.trip_distance,
+        m.p90_trip_distance
+    FROM base_rows AS r
+    INNER JOIN monthly_p90 AS m USING (month)
+    WHERE r.trip_distance > m.p90_trip_distance

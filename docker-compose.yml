@@ -1,0 +1,14 @@
+services:
+  tinybird-local:
+    image: tinybirdco/tinybird-local:latest
+    platform: linux/amd64
+    container_name: tinybird-local
+    ports:
+      - "7181:7181"
+    volumes:
+      - tinybird-data:/var/lib/tinybird
+      - ./data:/data:ro
+      - ./:/workspace
+
+volumes:
+  tinybird-data:
